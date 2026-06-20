@@ -1,0 +1,34 @@
+.tabs {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.list {
+  align-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  width: fit-content;
+}
+
+.tab {
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-small);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-weight: 800;
+  padding: 0.7rem 0.9rem;
+}
+
+.tab[aria-selected="true"] {
+  background: var(--gradient-primary);
+  color: #ffffff;
+}
+
+.panel {
+  outline-offset: 0.35rem;
+}

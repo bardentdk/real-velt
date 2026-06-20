@@ -1,0 +1,149 @@
+body {
+  min-block-size: 100vh;
+  background:
+    radial-gradient(circle at 82% 12%, rgba(142, 232, 204, 0.26), transparent 28rem),
+    linear-gradient(180deg, #ffffff 0%, #f6f8f7 100%);
+}
+
+::selection {
+  background: var(--color-mint);
+  color: var(--color-primary-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary-light);
+  outline-offset: 4px;
+}
+
+.phase-shell {
+  display: grid;
+  min-block-size: 100vh;
+  padding-block: clamp(3rem, 8vw, 7rem);
+}
+
+.phase-panel {
+  align-self: center;
+  overflow: hidden;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  position: relative;
+}
+
+.phase-panel::before {
+  content: "";
+  position: absolute;
+  inset: -35% auto auto 55%;
+  inline-size: min(34rem, 70vw);
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: var(--gradient-glow);
+  animation: velt-glow 10s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.phase-eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--gradient-soft);
+  color: var(--color-primary-dark);
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  padding: var(--space-2) var(--space-4);
+}
+
+.phase-hero {
+  align-items: center;
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 24rem);
+}
+
+.phase-copy {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.phase-visual {
+  inline-size: min(100%, 24rem);
+  justify-self: end;
+}
+
+.phase-grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  margin-block-start: var(--space-7);
+}
+
+.phase-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: rgba(246, 248, 247, 0.82);
+  padding: var(--space-5);
+}
+
+.phase-card strong {
+  display: block;
+  margin-block-end: var(--space-2);
+}
+
+.diagnostic-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-6) 0 0;
+  padding: 0;
+}
+
+.diagnostic-item {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  border-block-end: 1px solid var(--color-border);
+  list-style: none;
+  padding-block-end: var(--space-3);
+}
+
+.diagnostic-status {
+  border-radius: 999px;
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  padding: var(--space-1) var(--space-3);
+  white-space: nowrap;
+}
+
+.diagnostic-status[data-status="ready"] {
+  background: rgba(0, 103, 79, 0.12);
+  color: var(--color-primary-dark);
+}
+
+.diagnostic-status[data-status="missing"] {
+  background: rgba(16, 21, 19, 0.08);
+  color: var(--color-text-muted);
+}
+
+.diagnostic-status[data-status="pass"] {
+  background: rgba(0, 103, 79, 0.12);
+  color: var(--color-primary-dark);
+}
+
+.diagnostic-status[data-status="warning"] {
+  background: rgba(190, 126, 0, 0.14);
+  color: #6f4700;
+}
+
+.diagnostic-status[data-status="fail"] {
+  background: rgba(176, 48, 48, 0.12);
+  color: #8f2424;
+}
+
+@media (max-width: 760px) {
+  .phase-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .phase-visual {
+    justify-self: start;
+  }
+}

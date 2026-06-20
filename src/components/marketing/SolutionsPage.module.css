@@ -1,0 +1,131 @@
+.page {
+  background:
+    radial-gradient(circle at 82% 10%, rgba(142, 232, 204, 0.2), transparent 28rem),
+    linear-gradient(180deg, #ffffff 0%, #f6f8f7 100%);
+}
+
+.hero {
+  align-items: center;
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 28rem);
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+.heroCopy {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.heroCopy span,
+.band span {
+  color: var(--color-primary);
+  font-size: var(--font-size-small);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-inline-size: 15ch;
+}
+
+.hero p {
+  max-inline-size: 50rem;
+}
+
+.heroVisual {
+  inline-size: min(100%, 28rem);
+  justify-self: end;
+}
+
+.section {
+  padding-block: var(--space-9);
+}
+
+.tabsWrap {
+  margin-block-start: var(--space-7);
+}
+
+.audiencePanel {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: rgba(255, 255, 255, 0.82);
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: minmax(0, 0.75fr) minmax(20rem, 1fr);
+  padding: var(--space-6);
+}
+
+.audiencePanel h3 {
+  margin-block-end: var(--space-3);
+}
+
+.panelGrid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr 1fr;
+}
+
+.panelGrid strong {
+  display: block;
+  margin-block-end: var(--space-3);
+}
+
+.panelGrid ul {
+  color: var(--color-text-muted);
+  margin: 0;
+  padding-inline-start: var(--space-5);
+}
+
+.band {
+  background: var(--color-surface);
+  padding-block: var(--space-9);
+}
+
+.checkSplit {
+  display: grid;
+  gap: var(--space-7);
+  grid-template-columns: minmax(0, 0.85fr) minmax(18rem, 1fr);
+}
+
+.checkList {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+}
+
+.checkList li {
+  align-items: start;
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: auto 1fr;
+  list-style: none;
+}
+
+.checkList svg {
+  color: var(--color-primary);
+  margin-block-start: 0.2rem;
+}
+
+@media (max-width: 860px) {
+  .hero,
+  .audiencePanel,
+  .checkSplit {
+    grid-template-columns: 1fr;
+  }
+
+  .heroVisual {
+    justify-self: start;
+  }
+
+  .panelGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .hero h1 {
+    max-inline-size: none;
+  }
+}

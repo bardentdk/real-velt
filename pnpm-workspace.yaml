@@ -1,0 +1,12 @@
+allowBuilds:
+  '@prisma/engines': true
+  esbuild: true
+  prisma: true
+  puppeteer: false
+  sharp: true
+  unrs-resolver: true
+minimumReleaseAgeExclude:
+  - '@types/node@26.0.0'
+  - pg-connection-string@2.14.0
+  - pg-protocol@1.15.0
+  - pg@8.22.0

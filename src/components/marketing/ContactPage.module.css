@@ -1,0 +1,85 @@
+.page {
+  background:
+    radial-gradient(circle at 82% 10%, rgba(142, 232, 204, 0.2), transparent 28rem),
+    linear-gradient(180deg, #ffffff 0%, #f6f8f7 100%);
+}
+
+.hero {
+  align-items: center;
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 28rem);
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+.hero span {
+  color: var(--color-primary);
+  font-size: var(--font-size-small);
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.heroCopy {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.heroVisual {
+  inline-size: min(100%, 28rem);
+  justify-self: end;
+}
+
+.hero h1 {
+  max-inline-size: 13ch;
+}
+
+.hero p {
+  max-inline-size: 52rem;
+}
+
+.section {
+  padding-block: var(--space-9);
+}
+
+.grid {
+  align-items: start;
+  display: grid;
+  gap: var(--space-7);
+  grid-template-columns: minmax(0, 0.85fr) minmax(20rem, 1fr);
+}
+
+.note {
+  align-items: start;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: rgba(255, 255, 255, 0.82);
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: auto 1fr;
+  margin-block-start: var(--space-7);
+  padding: var(--space-5);
+}
+
+.note svg {
+  color: var(--color-primary);
+}
+
+.note h2 {
+  font-size: var(--font-size-h3);
+  margin-block-end: var(--space-2);
+}
+
+@media (max-width: 860px) {
+  .hero,
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .heroVisual {
+    justify-self: start;
+  }
+
+  .hero h1 {
+    max-inline-size: none;
+  }
+}
